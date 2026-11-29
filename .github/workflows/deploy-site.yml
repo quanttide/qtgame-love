@@ -5,7 +5,7 @@
 #   main 提交 → Actions（ossutil cp）→ OSS 桶（qtgame-love-site）
 #   → CDN（love.game.quanttide.com）→ 用户浏览器
 #
-# 构建说明：单文件互动小说（src/index.html），无构建步骤，产物即源码；
+# 构建说明：互动小说（src/index.html + assets/comic/），无构建步骤，产物即源码；
 # 固定名文件没有哈希指纹，全站统一 no-cache，避免发版后拿到旧页面。
 #
 # 前置条件（均已在 CI 之外用 aliyun CLI 配置完成，模式见 quanttide-platform 的
@@ -52,9 +52,10 @@ jobs:
           access-key-secret: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
 
       # 固定名文件全站 no-cache，否则发版后浏览器/CDN 拿旧页面
+      # src/ 整体上传：index.html 与 assets/comic/page1-4.png 同桶
       - name: Upload 静态文件（no-cache）
         run: |
-          ossutil cp src/index.html oss://${{ env.OSS_BUCKET }}/index.html -f --meta "Cache-Control:no-cache"
+          ossutil cp src/ oss://${{ env.OSS_BUCKET }}/ -r -f --meta "Cache-Control:no-cache"
 
       # 错误页兜底：OSS 静态托管 error_document 返回 404.html
       - name: Upload 404.html（fallback）

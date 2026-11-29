@@ -6,7 +6,7 @@
 
 - 单文件 `src/index.html`（1056 行），产物即源码，无构建步骤。
 - push main → GitHub Actions 上传 OSS `qtgame-love-site` → CDN love.game.quanttide.com。
-- `assets/comic/page1–4.png` 被背景和画廊引用，但仓库里没有这些文件。
+- `assets/comic/page1–4.png` 已补齐，来源 `quanttide-create/data/profile/panels/1_咖啡厅重逢/`；4 页共 10 镜。
 
 ## 叙事结构
 
@@ -26,4 +26,4 @@
 - 选项数据仍带 `lost`，但不再展示：选完直接播即时反馈，结局不再列「错过的瞬间」。
 - HUD 不再显示心动与勇气；数值仍在内部计算。
 - 章节卡 1900 + 650 ms 不可跳过；打字机 28 ms/字；每句台词需一次点击推进。
-- 背景统一 `blur(5px) brightness(.66)`；画廊副标题写「全10镜」，实际 4 张且全坏；全程无音频。
+- 背景统一 `blur(5px) brightness(.66)`；画廊 4 页可打开，副标题「全10镜」与内容一致；全程无音频。

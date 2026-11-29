@@ -8,6 +8,7 @@
 
 ## [Unreleased]
 
+- 补齐 `src/assets/comic/page1–4.png`（来源 quanttide-create 的「咖啡厅重逢」分镜，4 页 10 镜），修 `deploy-site.yml` 只上传 index.html 导致图片不发布的问题；浏览器实走主流程与画廊，无控制台错误。
 - 关泄漏：HUD 不再显示心动/勇气，取消锁定提示与「另一个你」即时弹窗、结局错过清单；`startGame()` 重置 `spokeTruth`。`docs/prototype.md` 与 `docs/experience.md` 同步。
 - 删除 `docs/forms.md`：形态候选对照不再单列；首选 1 + 2 保留在 index 的当前状态说明。
 - 重写 `docs/`：全部删除后按主题重建为 index / design / prototype / experience 四篇；事实与判断分文件，README 文档表同步并修正「尚无实现」的过时状态。
