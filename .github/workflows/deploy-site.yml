@@ -1,11 +1,12 @@
-# 发布站点：向 main 分支提交时，把 src/ 静态页上传到 OSS 发布桶
-#（qtgame-love-site，静态网站托管），并刷新 CDN 缓存。不接受手动触发。
+# 发布站点：向 main 分支提交时，构建 React + Vite 产物并上传到 OSS 发布桶
+#（qtgame-love-site，静态网站托管），然后刷新 CDN 缓存。不接受手动触发。
 #
 # 部署链路（对齐 qtgame / qtgame-tycoon 的 deploy-site.yml 模式）：
-#   main 提交 → Actions（ossutil cp）→ OSS 桶（qtgame-love-site）
+#   main 提交 → Actions（npm ci + vite build → ossutil cp dist/）→ OSS 桶
 #   → CDN（love.game.quanttide.com）→ 用户浏览器
 #
-# 构建说明：互动小说（src/index.html + assets/comic/），无构建步骤，产物即源码；
+# 构建说明：React + Vite，仓根为工程根；产物 dist/ = index.html + 打包 JS/CSS
+# + public/ 原样拷贝（assets/comic 漫画、assets/story 剧本正本）。
 # 固定名文件没有哈希指纹，全站统一 no-cache，避免发版后拿到旧页面。
 #
 # 前置条件（均已在 CI 之外用 aliyun CLI 配置完成，模式见 quanttide-platform 的
@@ -38,11 +39,22 @@ env:
 
 jobs:
   build-and-deploy:
-    name: Deploy Static Site to OSS
+    name: Build and Deploy Static Site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
 
       - name: Setup ossutil
         uses: manyuanrong/setup-ossutil@v3.0
@@ -52,15 +64,15 @@ jobs:
           access-key-secret: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
 
       # 固定名文件全站 no-cache，否则发版后浏览器/CDN 拿旧页面
-      # src/ 整体上传：index.html 与 assets/comic/page1-4.png 同桶
+      # dist/ 整体上传：index.html、打包产物与 public/ 静态资源同桶
       - name: Upload 静态文件（no-cache）
         run: |
-          ossutil cp src/ oss://${{ env.OSS_BUCKET }}/ -r -f --meta "Cache-Control:no-cache"
+          ossutil cp dist/ oss://${{ env.OSS_BUCKET }}/ -r -f --meta "Cache-Control:no-cache"
 
       # 错误页兜底：OSS 静态托管 error_document 返回 404.html
       - name: Upload 404.html（fallback）
         run: |
-          cp src/index.html 404.html
+          cp dist/index.html 404.html
           ossutil cp 404.html oss://${{ env.OSS_BUCKET }}/404.html -f --meta "Cache-Control:no-cache"
 
       - name: Refresh CDN

@@ -1,12 +1,13 @@
 # 原型事实
 
-只记 `src/index.html`（2026-11-29）里已经存在的东西；判断见 [experience.md](experience.md)。
+只记当前实现里已经存在的东西；判断见 [experience.md](experience.md)。
 
 ## 形态与交付
 
-- 单文件 `src/index.html`（1056 行），产物即源码，无构建步骤。
-- push main → GitHub Actions 上传 OSS `qtgame-love-site` → CDN love.game.quanttide.com。
-- `assets/comic/page1–4.png` 已补齐，来源 `quanttide-create/data/profile/panels/1_咖啡厅重逢/`；4 页共 10 镜。
+- React + Vite 工程，仓根即工程根：根 `index.html` 为入口，`src/` 是引擎（`engine.js` 状态机）与组件，`public/assets/story/story.json` 是剧本正本（运行时读取），`public/assets/comic/page1–4.png` 是漫画底图；`npm run build` 产物 `dist/`，无样式预处理器。
+- push main → GitHub Actions `npm ci && npm run build` → 上传 `dist/` 到 OSS `qtgame-love-site` → CDN love.game.quanttide.com。
+- 漫画底图 `public/assets/comic/page1–4.png`，来源 `quanttide-create/data/profile/panels/1_咖啡厅重逢/`；4 页共 10 镜。
+- `assets/senses/` 的场景读稿由 `npm run export:senses` 从剧本正本导出，不手改。
 
 ## 叙事结构
 

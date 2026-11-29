@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-单文件互动小说原型 `src/index.html`：她/他双视角、四幕重逢、三种结局，已部署到 love.game.quanttide.com。事业线尚未做成节点。形态首选「分支叙事 × 事业经营数值」，尚未锁定。详情见 [docs/index.md](docs/index.md)。
+React + Vite 互动小说：仓根即工程根（根 `index.html` + `src/` 引擎与组件），剧本数据独立为 `public/assets/story/story.json` 正本、运行时读取，她/他双视角、四幕重逢、三种结局，已部署到 love.game.quanttide.com。事业线尚未做成节点。形态首选「分支叙事 × 事业经营数值」，尚未锁定。详情见 [docs/index.md](docs/index.md)。
 
 ## 文档
 

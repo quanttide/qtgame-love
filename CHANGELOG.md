@@ -8,6 +8,9 @@
 
 ## [Unreleased]
 
+- 重构为 React + Vite 工程（仓根为工程根）：根 `index.html` + `src/` 引擎与组件，剧本数据独立为 `public/assets/story/story.json` 正本、运行时读取，漫画底图移至 `public/assets/comic/`；玩法、数值、文案与原单文件逐字一致，标题/视角/对话/选择四屏几何与线上版逐项对齐（迁移中修过一处 `#titleScreen` id 丢失导致的横排）。
+- CI 改为构建部署：`npm ci && npm run build` 后上传 `dist/`（404 兜底同源 `dist/index.html`），不再直接上传源码目录。
+- 新增 `scripts/export-senses.mjs`（`npm run export:senses`）：按 A 方案从剧本正本导出 `assets/senses/` 读稿，再生与手提取版零 diff；senses README 注明正本方向。
 - 提取原型既有剧本：`src/index.html` 的双视角剧情与结局数据原样搬成 `assets/senses/` 14 篇——四幕 × 双视角 8 篇场景（含选择、反馈与错过的可能）＋六种结局，逐条与源码对账无缺漏；数值与节点 ID 只在篇首做对齐标注。
 - 新增 `assets/senses/`：游戏剧本落点，一个场景一个文件、按剧情顺序编号、需要时加视角后缀；README 文档表同步。
 - 补齐 `src/assets/comic/page1–4.png`（来源 quanttide-create 的「咖啡厅重逢」分镜，4 页 10 镜），修 `deploy-site.yml` 只上传 index.html 导致图片不发布的问题；浏览器实走主流程与画廊，无控制台错误。
