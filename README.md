@@ -16,5 +16,5 @@
 | [docs/design.md](docs/design.md) | 设计准则：要什么、不做什么、怎么算数 |
 | [docs/prototype.md](docs/prototype.md) | 原型事实：结构、数值、反馈与资源 |
 | [docs/experience.md](docs/experience.md) | 体验改进：主线洞察与优先级 |
-| [assets/senses/README.md](assets/senses/README.md) | 游戏剧本素材：四幕 × 双视角分篇 |
+| [assets/senses/README.md](assets/senses/README.md) | 游戏剧本：一个场景一个文件 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
