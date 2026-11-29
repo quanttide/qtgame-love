@@ -100,7 +100,8 @@
   }
   .chapter-tag { font-size: 12px; letter-spacing: 2px; opacity: .82; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
   .chapter-tag b { display: block; font-size: 15px; letter-spacing: 3px; font-weight: 600; margin-top: 3px; opacity: 1; }
-  .heart-box { text-align: right; }
+  /* 关泄漏：心动与勇气不再向玩家显示 */
+  .heart-box { display: none; }
   .heart-label { font-size: 10px; letter-spacing: 2px; opacity: .7; }
   .hearts { display: flex; gap: 3px; justify-content: flex-end; margin-top: 5px; }
   .heart {
@@ -149,11 +150,6 @@
     opacity: 0; transition: opacity .8s, transform .8s;
   }
   .poem-toast.show { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
-
-  /* 选择禁用态 */
-  .choice.locked { opacity: .46; cursor: not-allowed; filter: grayscale(.5); }
-  .choice.locked:hover { transform: none; box-shadow: 0 6px 22px rgba(0,0,0,.32); border-color: rgba(190,155,100,.6); }
-  .choice .lock { margin-left: auto; font-size: 11px; color: #8a7a62; letter-spacing: 1px; white-space: nowrap; }
 
   /* ===== 对话框 ===== */
   .dialogue-wrap {
@@ -296,11 +292,6 @@
   .ending-title { font-size: 30px; letter-spacing: 7px; font-weight: 700; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
   .ending-en { font-size: 11px; letter-spacing: 5px; color: var(--amber-glow); margin-top: 12px; opacity: .85; }
   .ending-text { font-size: 13.5px; line-height: 2.05; letter-spacing: 1px; margin-top: 20px; color: #e2d5bd; text-shadow: 0 2px 8px rgba(0,0,0,.5); white-space: pre-line; flex-shrink: 0; }
-  .missed-box { width: 100%; margin-top: 22px; padding: 14px 14px 10px; border-top: 1px solid rgba(200,160,100,.3); border-bottom: 1px solid rgba(200,160,100,.3); flex-shrink: 0; }
-  .missed-title { font-size: 11px; letter-spacing: 3px; color: #b99a68; margin-bottom: 10px; }
-  .missed-list { display: flex; flex-direction: column; gap: 7px; }
-  .missed-item { font-size: 11.5px; line-height: 1.6; color: #9c8f7c; font-style: italic; text-align: left; padding-left: 12px; position: relative; }
-  .missed-item::before { content: '·'; position: absolute; left: 2px; color: #b99a68; }
   .ending-btns { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; align-items: center; flex-shrink: 0; }
   .ending .btn { animation: fadeUp .7s .25s ease forwards; }
   .gallery .btn { animation: none; opacity: 1; }
@@ -471,10 +462,6 @@
     <div class="ending-title" id="endTitle">雨过天晴</div>
     <div class="ending-en" id="endEn">AFTER THE RAIN</div>
     <div class="ending-text" id="endText"></div>
-    <div class="missed-box" id="missedBox">
-      <div class="missed-title">— 那些你错过的瞬间 —</div>
-      <div class="missed-list" id="missedList"></div>
-    </div>
     <div class="ending-btns">
       <button class="btn" id="restartBtn">再走一遍</button>
       <button class="btn ghost" id="galleryBtnEnd">回眸 · 漫画原作</button>
@@ -535,7 +522,6 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let heart = 0;
 let courage = 3;          // 初始勇气 3
 const MAX_COURAGE = 4;    // 上限 4，不向玩家显示数值
-let missed = [];          // 记录每个选择点"另一条路"
 let spokeTruth = false;   // 是否在结尾说出了那句关键的话（需勇气≥2）
 
 function renderCourage(){
@@ -926,11 +912,10 @@ async function showChoices(node){
   if(node.scene) setScene(node.scene);
   const list=$('choicesList'); list.innerHTML='';
   node.choices.forEach((c,i)=>{
-    const locked = (c.need||0) > courage;   // 勇气不足则锁定
+    const locked = (c.need||0) > courage;   // 勇气不足：不提示，点了才说不出口
     const b=document.createElement('button');
-    b.className='choice'+(locked?' locked':'');
-    b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+c.text+'</span>'+
-                (locked?'<span class="lock">勇气不足</span>':'');
+    b.className='choice';
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+c.text+'</span>';
     b.onclick=async()=>{
       if(waitingChoice===false) return;
       if(locked){ showPoem('这句话到了嘴边，却终究没有那份勇气说出口。'); return; }
@@ -939,12 +924,7 @@ async function showChoices(node){
       if(c.heart) addHeart(c.heart);
       if(c.cr) changeCourage(c.cr);
       if(c.climax) spokeTruth=true;   // 说出了那句攒了十年的话
-      // 记录被放弃的"另一条路"：取本选择点里心动最高的未选项
-      const best = node.choices.slice().sort((a,b2)=>(b2.heart||0)-(a.heart||0))[0];
-      if(best && best!==c && best.lost) missed.push(best.lost);
       await sleep(280);
-      // 闪现代价残影：另一个自己的选择
-      if(c.lost){ showPoem('（另一个你：'+c.lost+'）'); await sleep(1500); }
       // 播放该选项专属的即时反馈
       if(c.reply && c.reply.length){
         $('dialogueWrap').style.display='block';
@@ -972,13 +952,6 @@ function showEnding(key){
   $('endTitle').textContent=e.title;
   $('endEn').textContent=e.en;
   $('endText').textContent=e.text;
-  // 错过的瞬间
-  const ml=$('missedList'); ml.innerHTML='';
-  missed.forEach(t=>{
-    const d=document.createElement('div');
-    d.className='missed-item'; d.textContent=t;
-    ml.appendChild(d);
-  });
   setTimeout(()=>{
     $('povScreen').classList.remove('active');
     $('endingScreen').classList.add('active');
@@ -1010,7 +983,7 @@ async function startGame(selectedPov){
   pov = selectedPov || pov;
   heart=0; renderHearts();
   courage=3; renderCourage();
-  missed=[];
+  spokeTruth=false;
   $('poemToast').classList.remove('show');
   $('titleScreen').classList.remove('active');
   $('povScreen').classList.remove('active');

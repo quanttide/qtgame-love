@@ -8,6 +8,7 @@
 
 ## [Unreleased]
 
+- 关泄漏：HUD 不再显示心动/勇气，取消锁定提示与「另一个你」即时弹窗、结局错过清单；`startGame()` 重置 `spokeTruth`。`docs/prototype.md` 与 `docs/experience.md` 同步。
 - 删除 `docs/forms.md`：形态候选对照不再单列；首选 1 + 2 保留在 index 的当前状态说明。
 - 重写 `docs/`：全部删除后按主题重建为 index / design / prototype / experience 四篇；事实与判断分文件，README 文档表同步并修正「尚无实现」的过时状态。
 - 初始化仓库：README 说明游戏以 fiction 为原型，创始人已授权给公司。
