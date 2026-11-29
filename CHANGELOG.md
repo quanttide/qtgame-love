@@ -8,6 +8,7 @@
 
 ## [Unreleased]
 
+- 修 CDN 回源重写：love.game 的 `back_to_origin_url_rewrite` 旧规则只豁免 index/404、漏了 `assets/`，Vite 产物（JS/CSS/剧本/图片全在 `/assets/` 下）被整条改写成 index.html、线上白屏；改为家族同款 `^/(?!index\.html$|404\.html$|assets/).*` 并删除旧配置（源站对象经签名 URL 验证完好），线上资源回读、四屏几何、通关与画廊图片全部复验通过。
 - 重构为 React + Vite 工程（仓根为工程根）：根 `index.html` + `src/` 引擎与组件，剧本数据独立为 `public/assets/story/story.json` 正本、运行时读取，漫画底图移至 `public/assets/comic/`；玩法、数值、文案与原单文件逐字一致，标题/视角/对话/选择四屏几何与线上版逐项对齐（迁移中修过一处 `#titleScreen` id 丢失导致的横排）。
 - CI 改为构建部署：`npm ci && npm run build` 后上传 `dist/`（404 兜底同源 `dist/index.html`），不再直接上传源码目录。
 - 新增 `scripts/export-senses.mjs`（`npm run export:senses`）：按 A 方案从剧本正本导出 `assets/senses/` 读稿，再生与手提取版零 diff；senses README 注明正本方向。

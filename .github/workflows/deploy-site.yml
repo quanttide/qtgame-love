@@ -13,7 +13,9 @@
 # static-site / cdn-auth 模块）：
 #   - OSS 桶 qtgame-love-site：私有 + 静态托管（默认首页 index.html，错误页 404.html）
 #   - CDN 域名 love.game.quanttide.com：源站回该桶（oss:80），oss_auth 与 l2_oss_key
-#     私有回源、set_req_host_header、https_force、back_to_origin_url_rewrite（未知路径 → /index.html）
+#     私有回源、set_req_host_header、https_force、back_to_origin_url_rewrite
+#     （^/(?!index\.html$|404\.html$|assets/).* → /index.html。Vite 产物全在 /assets/ 下，
+#       这条豁免必须保留——2026-11-29 旧规则漏了 assets/，整站被改写成空白页，已修）
 #   - 证书 *.game.quanttide.com（本机 acme.sh 签发；
 #     ~/.acme.sh/deploy-cdn-cert-tycoon.sh 作为 reloadcmd 在续期时自动重新绑定）
 #   - DNS：quanttide.com 下 love.game CNAME → *.w.kunlunaq.com
