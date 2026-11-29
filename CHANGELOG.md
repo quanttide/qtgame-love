@@ -8,7 +8,7 @@
 
 ## [Unreleased]
 
-- 新增 `assets/senses/`：游戏剧本素材落点，按四幕 × 双视角分篇，每篇只装一个视角角色的所知与所感；README 文档表同步。
+- 新增 `assets/senses/`：游戏剧本素材落点，README 立结构规划——`sources/` 素材摘录、`acts/` 四幕 × 双视角成稿、`endings/` 六结局合拢，附写作约定；README 文档表同步。
 - 补齐 `src/assets/comic/page1–4.png`（来源 quanttide-create 的「咖啡厅重逢」分镜，4 页 10 镜），修 `deploy-site.yml` 只上传 index.html 导致图片不发布的问题；浏览器实走主流程与画廊，无控制台错误。
 - 关泄漏：HUD 不再显示心动/勇气，取消锁定提示与「另一个你」即时弹窗、结局错过清单；`startGame()` 重置 `spokeTruth`。`docs/prototype.md` 与 `docs/experience.md` 同步。
 - 删除 `docs/forms.md`：形态候选对照不再单列；首选 1 + 2 保留在 index 的当前状态说明。
