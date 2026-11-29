@@ -13,4 +13,5 @@
 | 文档 | 内容 |
 |------|------|
 | [docs/forms.md](docs/forms.md) | 五种候选形态与三条准入条件的对照 |
+| [docs/engagement-improvements.md](docs/engagement-improvements.md) | 趣味改进分析：现状诊断与按优先级的可执行建议 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
