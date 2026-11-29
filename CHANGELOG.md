@@ -8,6 +8,7 @@
 
 ## [Unreleased]
 
+- 补齐 React 测试规范四层并设为部署闸门：eslint（react-hooks 规则，顺手修掉 useMemo 内联与 effect 内 setState 两处写法、删掉原单文件遗留的死变量 typeTimer，诗意提示改为挂载即播的 CSS 周期动画）；Vitest 单元（store、导出脚本）；Vitest 组件与集成（Testing Library 覆盖 Hud/Dialogue/ChapterCard/Choices/四屏/PoemToast，假时钟 + 真实剧本正本驱动引擎完整通关，验证完美/普通/错过三种结局与锁选项诗意提示，53 用例）；Playwright 端到端（channel:chrome 免下载，画廊图片解码与她视角通关、他视角开局，2 用例）。CI 顺序改为 install → lint/test/test:e2e → build → 上传，测试不过不发版；`npm run export:senses` 重构出纯函数 buildSenses 供漂移守卫测试，再生仍零 diff。
 - 修 CDN 回源重写：love.game 的 `back_to_origin_url_rewrite` 旧规则只豁免 index/404、漏了 `assets/`，Vite 产物（JS/CSS/剧本/图片全在 `/assets/` 下）被整条改写成 index.html、线上白屏；改为家族同款 `^/(?!index\.html$|404\.html$|assets/).*` 并删除旧配置（源站对象经签名 URL 验证完好），线上资源回读、四屏几何、通关与画廊图片全部复验通过。
 - 重构为 React + Vite 工程（仓根为工程根）：根 `index.html` + `src/` 引擎与组件，剧本数据独立为 `public/assets/story/story.json` 正本、运行时读取，漫画底图移至 `public/assets/comic/`；玩法、数值、文案与原单文件逐字一致，标题/视角/对话/选择四屏几何与线上版逐项对齐（迁移中修过一处 `#titleScreen` id 丢失导致的横排）。
 - CI 改为构建部署：`npm ci && npm run build` 后上传 `dist/`（404 兜底同源 `dist/index.html`），不再直接上传源码目录。

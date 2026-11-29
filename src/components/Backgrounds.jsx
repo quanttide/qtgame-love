@@ -39,7 +39,7 @@ function makeRain() {
 
 export default function Backgrounds() {
   const scene = useGame().scene;
-  const { rain, bokeh } = useMemo(makeRain, []);
+  const { rain, bokeh } = useMemo(() => makeRain(), []);
   return (
     <>
       <div className="bg-layer">

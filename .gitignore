@@ -2,3 +2,5 @@ node_modules/
 dist/
 404.html
 *.local
+test-results/
+playwright-report/

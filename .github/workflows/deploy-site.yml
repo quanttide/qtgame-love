@@ -53,10 +53,18 @@ jobs:
           node-version: '22'
           cache: npm
 
-      - name: Install and build
+      - name: Install
+        run: npm ci
+
+      # 质量闸门：静态检查 + 单元/组件/集成（Vitest）+ 端到端（Playwright，channel:chrome 用 runner 预装 Chrome）
+      - name: Lint and test
         run: |
-          npm ci
-          npm run build
+          npm run lint
+          npm test
+          npm run test:e2e
+
+      - name: Build
+        run: npm run build
 
       - name: Setup ossutil
         uses: manyuanrong/setup-ossutil@v3.0

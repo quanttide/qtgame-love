@@ -9,4 +9,12 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
   },
+  // 归 Vitest（单元/组件/集成）；端到端见 playwright.config.js
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test/setup.js'],
+    include: ['src/**/*.test.{js,jsx}'],
+    testTimeout: 30_000,
+  },
 });

@@ -144,6 +144,14 @@
     opacity: 0; transition: opacity .8s, transform .8s;
   }
   .poem-toast.show { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+  /* 诗意提示的完整周期：浮现（~700ms）→ 停留至 ~2200ms → 消散，挂载即播 */
+  .poem-toast.cycle { animation: poemCycle 2.8s ease forwards; }
+  @keyframes poemCycle {
+    0% { opacity: 0; transform: translate(-50%, -50%) translateY(10px); }
+    25% { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+    79% { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+    100% { opacity: 0; transform: translate(-50%, -50%) translateY(0); }
+  }
 
   /* ===== 对话框 ===== */
   .dialogue-wrap {

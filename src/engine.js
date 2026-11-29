@@ -10,7 +10,6 @@ let view = null;                // { her: {story, endings, ...}, him: {...} }
 let skipType = false;
 let waitingChoice = false;
 let advanceResolve = null;      // waitAdvance 的 resolve
-let typeTimer = null;
 let poemId = 0;
 
 export function prefetchStory() {
@@ -43,17 +42,15 @@ function typeText(str) {
     function step() {
       if (skipType) {
         setState({ text: str });
-        typeTimer = null;
         resolve();
         return;
       }
       if (i < str.length) {
         i += 1;
         setState({ text: str.slice(0, i) });
-        typeTimer = setTimeout(step, str[i - 1] === '\n' ? 90 : 28);
+        setTimeout(step, str[i - 1] === '\n' ? 90 : 28);
       } else {
         setState({ text: str });
-        typeTimer = null;
         resolve();
       }
     }
