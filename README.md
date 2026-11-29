@@ -6,12 +6,15 @@
 
 ## 当前状态
 
-初始化阶段，尚无实现。
+单文件互动小说原型 `src/index.html`：她/他双视角、四幕重逢、三种结局，已部署到 love.game.quanttide.com。事业线尚未做成节点。形态首选「分支叙事 × 事业经营数值」，尚未锁定。详情见 [docs/index.md](docs/index.md)。
 
 ## 文档
 
-| 文档 | 内容 |
+| 文档 | 主题 |
 |------|------|
-| [docs/forms.md](docs/forms.md) | 五种候选形态与三条准入条件的对照 |
-| [docs/engagement-improvements.md](docs/engagement-improvements.md) | 趣味改进分析：现状诊断与按优先级的可执行建议 |
+| [docs/index.md](docs/index.md) | 定位、当前状态与文档地图 |
+| [docs/design.md](docs/design.md) | 设计准则：要什么、不做什么、怎么算数 |
+| [docs/forms.md](docs/forms.md) | 形态：五种候选与首选 1 + 2 |
+| [docs/prototype.md](docs/prototype.md) | 原型事实：结构、数值、反馈与资源 |
+| [docs/experience.md](docs/experience.md) | 体验改进：主线洞察与优先级 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
