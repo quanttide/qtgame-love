@@ -8,7 +8,8 @@
 
 ## [Unreleased]
 
-- 重写 `docs/`：全部删除后按主题重建为 index / design / forms / prototype / experience 五篇；事实与判断分文件，README 文档表同步并修正「尚无实现」的过时状态。
+- 删除 `docs/forms.md`：形态候选对照不再单列；首选 1 + 2 保留在 index 的当前状态说明。
+- 重写 `docs/`：全部删除后按主题重建为 index / design / prototype / experience 四篇；事实与判断分文件，README 文档表同步并修正「尚无实现」的过时状态。
 - 初始化仓库：README 说明游戏以 fiction 为原型，创始人已授权给公司。
 - 新增 `docs/forms.md`：五种候选形态（互动视觉小说、事业经营数值、舆论场模拟、重生循环、LLM 对手戏）逐条对照三条准入条件；README 文档表与意图仓链接同步。
 - `docs/forms.md` 定形态 1 + 2（分支叙事 × 事业经营数值）为首选组合：心理与情感的变化推动事业的变化，这条因果是剧情暗线。

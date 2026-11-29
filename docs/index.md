@@ -11,7 +11,6 @@
 | 文档 | 主题 | 回答什么 |
 |------|------|----------|
 | [design.md](design.md) | 设计准则 | 要什么、不做什么、怎么算数 |
-| [forms.md](forms.md) | 形态 | 五种候选怎么过准入，为什么先做 1 + 2 |
 | [prototype.md](prototype.md) | 原型事实 | 现在实现里有什么、缺什么 |
 | [experience.md](experience.md) | 体验改进 | 为什么不够有趣、按什么顺序改 |
 

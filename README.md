@@ -14,7 +14,6 @@
 |------|------|
 | [docs/index.md](docs/index.md) | 定位、当前状态与文档地图 |
 | [docs/design.md](docs/design.md) | 设计准则：要什么、不做什么、怎么算数 |
-| [docs/forms.md](docs/forms.md) | 形态：五种候选与首选 1 + 2 |
 | [docs/prototype.md](docs/prototype.md) | 原型事实：结构、数值、反馈与资源 |
 | [docs/experience.md](docs/experience.md) | 体验改进：主线洞察与优先级 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
