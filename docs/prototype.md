@@ -6,7 +6,7 @@
 
 - React + Vite 工程，仓根即工程根：根 `index.html` 为入口，`src/` 是引擎（`engine.js` 状态机）与组件，`public/assets/story/story.json` 是剧本正本（运行时读取），`public/assets/comic/page1–4.png` 是漫画底图；`npm run build` 产物 `dist/`，无样式预处理器。
 - push main → GitHub Actions `npm ci && npm run build` → 上传 `dist/` 到 OSS `qtgame-love-site` → CDN love.game.quanttide.com。
-- 漫画底图 `public/assets/comic/page1–4.png`，来源 quanttide-comic-of-founder 的 `1_咖啡厅重逢/3_定稿/`；4 页共 10 镜。
+- 漫画底图 `public/assets/comic/page1–4.png`，来源 quanttide-comic-of-founder 的 `职场言情/1_咖啡厅重逢/`；4 页共 10 镜。
 - `assets/senses/` 的场景读稿由 `npm run export:senses` 从剧本正本导出，不手改。
 - 测试四层，均为部署前置闸门（CI 先测后构建）：eslint（react-hooks 规则）、Vitest 单元（store、导出脚本）、Vitest 组件与集成（Testing Library + 假时钟跑真实引擎全流程、三种结局）、Playwright 端到端（真浏览器画廊加载与通关）；本机入口 `npm run lint` / `npm test` / `npm run test:e2e`。
 
